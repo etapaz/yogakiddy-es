@@ -61,6 +61,314 @@
     <script src="components/footer.js" defer></script>
     <script src="components/newsletter-form.js" defer></script>
     <script src="js/main.js" defer></script>
+    <style>
+        /* ═══ Línea de tiempo de formaciones (hero) ═══ */
+        .yk-tl-wrap {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .yk-tl {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .yk-tl-month {
+            display: grid;
+            grid-template-columns: 118px 1fr;
+            column-gap: 1.5rem;
+            align-items: start;
+            padding-bottom: 1.4rem;
+        }
+
+        .yk-tl-month:last-child {
+            padding-bottom: 0;
+        }
+
+        .yk-tl-month__label {
+            justify-self: end;
+            margin-top: 0.55rem;
+            padding: 0.28rem 0.75rem;
+            border-radius: var(--radius-full);
+            background: var(--tl-bg);
+            color: var(--tl-ink);
+            font-family: var(--font-heading);
+            font-size: 0.8rem;
+            font-weight: 700;
+            line-height: 1.4;
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+        }
+
+        .yk-tl-rail {
+            position: relative;
+            padding-left: 1.45rem;
+            border-left: 2px solid rgba(44, 60, 43, 0.1);
+        }
+
+        .yk-tl-month:first-child .yk-tl-rail::after {
+            content: "";
+            position: absolute;
+            left: -2px;
+            top: 0;
+            width: 2px;
+            height: 0.85rem;
+            background: var(--color-cream);
+        }
+
+        .yk-tl-rail::before {
+            content: "";
+            position: absolute;
+            left: -7px;
+            top: 0.85rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--tl);
+            box-shadow: 0 0 0 4px var(--color-cream);
+        }
+
+        .yk-tl-events {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .yk-tl-card {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.65rem 0.9rem;
+            background: var(--color-white);
+            border: 1px solid rgba(44, 60, 43, 0.09);
+            border-radius: 16px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.035);
+            text-decoration: none;
+            color: var(--color-text);
+            transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.35s var(--ease-out);
+        }
+
+        .yk-tl-card:hover,
+        .yk-tl-card:focus-visible {
+            transform: translateX(3px);
+            border-color: var(--tl);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.07);
+        }
+
+        .yk-tl-card:focus-visible {
+            outline: 2px solid var(--tl-ink);
+            outline-offset: 2px;
+        }
+
+        .yk-tl-chip {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+        }
+
+        .yk-tl-chip svg {
+            width: 17px;
+            height: 17px;
+        }
+
+        .yk-tl-chip--presencial {
+            background: #EAF2E6;
+            color: #4C6B45;
+        }
+
+        .yk-tl-chip--online {
+            background: #E7F0FA;
+            color: #3F6E96;
+        }
+
+        .yk-tl-main {
+            display: flex;
+            flex-direction: column;
+            gap: 0.1rem;
+            min-width: 0;
+        }
+
+        .yk-tl-title {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            font-family: var(--font-heading);
+            font-size: 0.97rem;
+            font-weight: 700;
+            line-height: 1.35;
+            color: #2C3B2B;
+        }
+
+        .yk-tl-country {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.08rem 0.5rem 0.08rem 0.32rem;
+            border-radius: var(--radius-full);
+            background: rgba(44, 60, 43, 0.055);
+            font-family: var(--font-body);
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--color-text-light);
+            letter-spacing: 0.01em;
+        }
+
+        .yk-tl-flag {
+            display: inline-flex;
+            flex: 0 0 auto;
+            width: 19px;
+            height: 12.7px;
+            border-radius: 2.5px;
+            overflow: hidden;
+            box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.12);
+        }
+
+        .yk-tl-flag svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .yk-tl-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            font-size: 0.78rem;
+            color: var(--color-text-light);
+            line-height: 1.5;
+        }
+
+        .yk-tl-mod {
+            font-weight: 600;
+        }
+
+        .yk-tl-mod--presencial {
+            color: #4C6B45;
+        }
+
+        .yk-tl-mod--online {
+            color: #3F6E96;
+        }
+
+        .yk-tl-sep {
+            color: rgba(44, 60, 43, 0.35);
+        }
+
+        .yk-tl-go {
+            margin-left: auto;
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            padding-left: 0.4rem;
+            color: var(--tl-ink);
+            transition: transform 0.35s var(--ease-out);
+        }
+
+        .yk-tl-go svg {
+            display: block;
+            width: 15px;
+            height: 15px;
+        }
+
+        .yk-tl-card:hover .yk-tl-go,
+        .yk-tl-card:focus-visible .yk-tl-go {
+            transform: translateX(3px);
+        }
+
+        @media (max-width: 700px) {
+            .yk-tl {
+                position: relative;
+            }
+
+            .yk-tl::before {
+                content: "";
+                position: absolute;
+                left: calc(0.55rem + 1px);
+                top: 1.7rem;
+                bottom: 0.5rem;
+                width: 2px;
+                background: rgba(44, 60, 43, 0.1);
+            }
+
+            .yk-tl-month {
+                grid-template-columns: 1fr;
+                row-gap: 0.5rem;
+                padding-bottom: 1.15rem;
+            }
+
+            .yk-tl-month:first-child .yk-tl-rail::after {
+                display: none;
+            }
+
+            .yk-tl-month__label {
+                justify-self: start;
+                position: relative;
+                z-index: 1;
+                margin-top: 0;
+                font-size: 0.76rem;
+            }
+
+            .yk-tl-rail {
+                border-left: 0;
+                margin-left: 0.55rem;
+                padding-left: 1.15rem;
+            }
+
+            .yk-tl-rail::before {
+                top: 0.75rem;
+            }
+
+            .yk-tl-card {
+                gap: 0.65rem;
+                padding: 0.6rem 0.75rem;
+                border-radius: 14px;
+            }
+
+            .yk-tl-chip {
+                width: 30px;
+                height: 30px;
+            }
+
+            .yk-tl-chip svg {
+                width: 15px;
+                height: 15px;
+            }
+
+            .yk-tl-title {
+                font-size: 0.88rem;
+                gap: 0.28rem;
+            }
+
+            .yk-tl-country {
+                padding: 0.05rem 0.42rem 0.05rem 0.28rem;
+                font-size: 0.68rem;
+                gap: 0.26rem;
+            }
+
+            .yk-tl-flag {
+                width: 17px;
+                height: 11.3px;
+            }
+
+            .yk-tl-meta {
+                font-size: 0.73rem;
+                gap: 0.3rem;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -83,22 +391,154 @@
                             sentido.</p>
                         <div style="margin-bottom: 2rem;">
                             <h2 style="margin: 0 0 1rem; font-size: 1.35rem;">Encuentra tu próxima experiencia YogaKiddy</h2>
-                            <div style="display: flex; justify-content: center; align-items: center; gap: 0.6rem; flex-wrap: wrap;">
+                        <div class="yk-tl-wrap">
+                            <ol class="yk-tl">
+                        <li class="yk-tl-month" style="--tl: #E8956B; --tl-ink: #B25F35; --tl-bg: #FBEBE2;">
+                            <span class="yk-tl-month__label">Febrero 2027</span>
+                            <div class="yk-tl-rail">
+                                <ul class="yk-tl-events">
+                                <li>
+                                    <a class="yk-tl-card" href="services/yoga-presencial.html">
+                                        <span class="yk-tl-chip yk-tl-chip--presencial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-5.4-7-11.2a7 7 0 0 1 14 0c0 5.8-7 11.2-7 11.2z"></path><circle cx="12" cy="10.2" r="2.6"></circle></svg></span>
+                                        <span class="yk-tl-main">
+                                            <span class="yk-tl-title">Viña del Mar <span class="yk-tl-country"><span class="yk-tl-flag"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#fff"></rect><rect y="8" width="24" height="8" fill="#D52B1E"></rect><rect width="9.6" height="8" fill="#0039A6"></rect><path d="M4.80 2.25L5.21 3.43L6.46 3.46L5.47 4.22L5.83 5.42L4.80 4.70L3.77 5.42L4.13 4.22L3.14 3.46L4.39 3.43Z" fill="#fff"></path></svg></span>Chile</span></span>
+                                            <span class="yk-tl-meta"><span class="yk-tl-mod yk-tl-mod--presencial">Presencial</span><span class="yk-tl-sep" aria-hidden="true">·</span>6 y 7 feb 2027</span>
+                                        </span>
+                                        <span class="yk-tl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h14"></path><path d="M12.8 6l6 6-6 6"></path></svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="yk-tl-card" href="services/yoga-presencial.html">
+                                        <span class="yk-tl-chip yk-tl-chip--presencial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-5.4-7-11.2a7 7 0 0 1 14 0c0 5.8-7 11.2-7 11.2z"></path><circle cx="12" cy="10.2" r="2.6"></circle></svg></span>
+                                        <span class="yk-tl-main">
+                                            <span class="yk-tl-title">CDMX <span class="yk-tl-country"><span class="yk-tl-flag"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="8" height="16" fill="#006847"></rect><rect x="8" width="8" height="16" fill="#fff"></rect><rect x="16" width="8" height="16" fill="#CE1126"></rect><circle cx="12" cy="7.9" r="1.8" fill="#8C6239"></circle><path d="M10.3 9.7q1.7 1.3 3.4 0" stroke="#006847" stroke-width="0.7" fill="none"></path></svg></span>México</span></span>
+                                            <span class="yk-tl-meta"><span class="yk-tl-mod yk-tl-mod--presencial">Presencial</span><span class="yk-tl-sep" aria-hidden="true">·</span>20 y 21 feb 2027</span>
+                                        </span>
+                                        <span class="yk-tl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h14"></path><path d="M12.8 6l6 6-6 6"></path></svg></span>
+                                    </a>
+                                </li>
+                                </ul>
                             </div>
-                            <div style="display: flex; justify-content: center; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.85rem;">
-                                <a href="services/formacion-yoga-en-el-aula-en-linea.html" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(232, 149, 107, 0.1); border: 1px solid #e8956b; padding: 0.5rem 0.9rem; border-radius: 999px; color: #2c3b2b; font-weight: 600; font-size: 0.82rem;">Online · Yoga en el Aula: 15 y 22 May 2027 <span style="color: #e8956b;">→</span></a>
-                                <a href="services/yoga-online-vivo.html" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(232, 149, 107, 0.1); border: 1px solid #e8956b; padding: 0.5rem 0.9rem; border-radius: 999px; color: #2c3b2b; font-weight: 600; font-size: 0.82rem;">Online · Formación en Vivo: 20 Mar y 3 Abr 2027 <span style="color: #e8956b;">→</span></a>
-                                <a href="services/yoga-presencial.html" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(232, 149, 107, 0.1); border: 1px solid #e8956b; padding: 0.5rem 0.9rem; border-radius: 999px; color: #2c3b2b; font-weight: 600; font-size: 0.82rem;">Presencial · Santiago <span style="color: #e8956b;">→</span></a>
-                                <a href="services/yoga-presencial.html" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(232, 149, 107, 0.1); border: 1px solid #e8956b; padding: 0.5rem 0.9rem; border-radius: 999px; color: #2c3b2b; font-weight: 600; font-size: 0.82rem;">Presencial · Viña del Mar: 6 y 7 Feb 2027 <span style="color: #e8956b;">→</span></a>
-                                <a href="services/yoga-presencial.html" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(232, 149, 107, 0.1); border: 1px solid #e8956b; padding: 0.5rem 0.9rem; border-radius: 999px; color: #2c3b2b; font-weight: 600; font-size: 0.82rem;">Presencial · CDMX: 20 y 21 Feb 2027 <span style="color: #e8956b;">→</span></a>
-                                <a href="services/yoga-presencial.html" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(232, 149, 107, 0.1); border: 1px solid #e8956b; padding: 0.5rem 0.9rem; border-radius: 999px; color: #2c3b2b; font-weight: 600; font-size: 0.82rem;">Presencial · Jodoigne: 3 y 4 Abr 2027 <span style="color: #e8956b;">→</span></a>
-                                <a href="services/yoga-presencial.html" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(232, 149, 107, 0.1); border: 1px solid #e8956b; padding: 0.5rem 0.9rem; border-radius: 999px; color: #2c3b2b; font-weight: 600; font-size: 0.82rem;">Presencial · Palmas de Mallorca: 10 y 11 Abr 2027 <span style="color: #e8956b;">→</span></a>
-                                <a href="services/yoga-presencial.html" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(232, 149, 107, 0.1); border: 1px solid #e8956b; padding: 0.5rem 0.9rem; border-radius: 999px; color: #2c3b2b; font-weight: 600; font-size: 0.82rem;">Presencial · Marseille: 17 y 18 Abr 2027 <span style="color: #e8956b;">→</span></a>
-                                <a href="services/yoga-presencial.html" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(232, 149, 107, 0.1); border: 1px solid #e8956b; padding: 0.5rem 0.9rem; border-radius: 999px; color: #2c3b2b; font-weight: 600; font-size: 0.82rem;">Presencial · Veracruz: 29 y 30 May 2027 <span style="color: #e8956b;">→</span></a>
-                                <a href="services/yoga-presencial.html" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(232, 149, 107, 0.1); border: 1px solid #e8956b; padding: 0.5rem 0.9rem; border-radius: 999px; color: #2c3b2b; font-weight: 600; font-size: 0.82rem;">Presencial · Monterrey: 5 y 6 Jun 2027 <span style="color: #e8956b;">→</span></a>
+                        </li>
+                        <li class="yk-tl-month" style="--tl: #C4A8D8; --tl-ink: #7E5B99; --tl-bg: #F0E9F7;">
+                            <span class="yk-tl-month__label">Marzo 2027</span>
+                            <div class="yk-tl-rail">
+                                <ul class="yk-tl-events">
+                                <li>
+                                    <a class="yk-tl-card" href="services/yoga-online-vivo.html">
+                                        <span class="yk-tl-chip yk-tl-chip--online"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="4.6" width="18.8" height="12" rx="2.2"></rect><path d="M8.4 20.4h7.2"></path><path d="M12 16.6v3.8"></path></svg></span>
+                                        <span class="yk-tl-main">
+                                            <span class="yk-tl-title">Formación en Vivo</span>
+                                            <span class="yk-tl-meta"><span class="yk-tl-mod yk-tl-mod--online">En línea</span><span class="yk-tl-sep" aria-hidden="true">·</span>20 mar y 3 abr 2027</span>
+                                        </span>
+                                        <span class="yk-tl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h14"></path><path d="M12.8 6l6 6-6 6"></path></svg></span>
+                                    </a>
+                                </li>
+                                </ul>
                             </div>
+                        </li>
+                        <li class="yk-tl-month" style="--tl: #A8C8E8; --tl-ink: #3F6E96; --tl-bg: #E9F1FA;">
+                            <span class="yk-tl-month__label">Abril 2027</span>
+                            <div class="yk-tl-rail">
+                                <ul class="yk-tl-events">
+                                <li>
+                                    <a class="yk-tl-card" href="services/yoga-presencial.html">
+                                        <span class="yk-tl-chip yk-tl-chip--presencial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-5.4-7-11.2a7 7 0 0 1 14 0c0 5.8-7 11.2-7 11.2z"></path><circle cx="12" cy="10.2" r="2.6"></circle></svg></span>
+                                        <span class="yk-tl-main">
+                                            <span class="yk-tl-title">Jodoigne <span class="yk-tl-country"><span class="yk-tl-flag"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="8" height="16" fill="#1B1B1B"></rect><rect x="8" width="8" height="16" fill="#FDDA24"></rect><rect x="16" width="8" height="16" fill="#EF3340"></rect></svg></span>Bélgica</span></span>
+                                            <span class="yk-tl-meta"><span class="yk-tl-mod yk-tl-mod--presencial">Presencial</span><span class="yk-tl-sep" aria-hidden="true">·</span>3 y 4 abr 2027</span>
+                                        </span>
+                                        <span class="yk-tl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h14"></path><path d="M12.8 6l6 6-6 6"></path></svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="yk-tl-card" href="services/yoga-presencial.html">
+                                        <span class="yk-tl-chip yk-tl-chip--presencial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-5.4-7-11.2a7 7 0 0 1 14 0c0 5.8-7 11.2-7 11.2z"></path><circle cx="12" cy="10.2" r="2.6"></circle></svg></span>
+                                        <span class="yk-tl-main">
+                                            <span class="yk-tl-title">Palmas de Mallorca <span class="yk-tl-country"><span class="yk-tl-flag"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#AA151B"></rect><rect y="4" width="24" height="8" fill="#F1BF00"></rect><rect x="5" y="6.1" width="2.2" height="3.8" rx="0.6" fill="#AD1519"></rect></svg></span>España</span></span>
+                                            <span class="yk-tl-meta"><span class="yk-tl-mod yk-tl-mod--presencial">Presencial</span><span class="yk-tl-sep" aria-hidden="true">·</span>10 y 11 abr 2027</span>
+                                        </span>
+                                        <span class="yk-tl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h14"></path><path d="M12.8 6l6 6-6 6"></path></svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="yk-tl-card" href="services/yoga-presencial.html">
+                                        <span class="yk-tl-chip yk-tl-chip--presencial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-5.4-7-11.2a7 7 0 0 1 14 0c0 5.8-7 11.2-7 11.2z"></path><circle cx="12" cy="10.2" r="2.6"></circle></svg></span>
+                                        <span class="yk-tl-main">
+                                            <span class="yk-tl-title">Marseille <span class="yk-tl-country"><span class="yk-tl-flag"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="8" height="16" fill="#0055A4"></rect><rect x="8" width="8" height="16" fill="#fff"></rect><rect x="16" width="8" height="16" fill="#EF4135"></rect></svg></span>Francia</span></span>
+                                            <span class="yk-tl-meta"><span class="yk-tl-mod yk-tl-mod--presencial">Presencial</span><span class="yk-tl-sep" aria-hidden="true">·</span>17 y 18 abr 2027</span>
+                                        </span>
+                                        <span class="yk-tl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h14"></path><path d="M12.8 6l6 6-6 6"></path></svg></span>
+                                    </a>
+                                </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="yk-tl-month" style="--tl: #9AB091; --tl-ink: #4C6B45; --tl-bg: #EDF3EA;">
+                            <span class="yk-tl-month__label">Mayo 2027</span>
+                            <div class="yk-tl-rail">
+                                <ul class="yk-tl-events">
+                                <li>
+                                    <a class="yk-tl-card" href="services/formacion-yoga-en-el-aula-en-linea.html">
+                                        <span class="yk-tl-chip yk-tl-chip--online"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.6" y="4.6" width="18.8" height="12" rx="2.2"></rect><path d="M8.4 20.4h7.2"></path><path d="M12 16.6v3.8"></path></svg></span>
+                                        <span class="yk-tl-main">
+                                            <span class="yk-tl-title">Yoga en el Aula</span>
+                                            <span class="yk-tl-meta"><span class="yk-tl-mod yk-tl-mod--online">En línea</span><span class="yk-tl-sep" aria-hidden="true">·</span>15 y 22 may 2027</span>
+                                        </span>
+                                        <span class="yk-tl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h14"></path><path d="M12.8 6l6 6-6 6"></path></svg></span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="yk-tl-card" href="services/yoga-presencial.html">
+                                        <span class="yk-tl-chip yk-tl-chip--presencial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-5.4-7-11.2a7 7 0 0 1 14 0c0 5.8-7 11.2-7 11.2z"></path><circle cx="12" cy="10.2" r="2.6"></circle></svg></span>
+                                        <span class="yk-tl-main">
+                                            <span class="yk-tl-title">Veracruz <span class="yk-tl-country"><span class="yk-tl-flag"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="8" height="16" fill="#006847"></rect><rect x="8" width="8" height="16" fill="#fff"></rect><rect x="16" width="8" height="16" fill="#CE1126"></rect><circle cx="12" cy="7.9" r="1.8" fill="#8C6239"></circle><path d="M10.3 9.7q1.7 1.3 3.4 0" stroke="#006847" stroke-width="0.7" fill="none"></path></svg></span>México</span></span>
+                                            <span class="yk-tl-meta"><span class="yk-tl-mod yk-tl-mod--presencial">Presencial</span><span class="yk-tl-sep" aria-hidden="true">·</span>29 y 30 may 2027</span>
+                                        </span>
+                                        <span class="yk-tl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h14"></path><path d="M12.8 6l6 6-6 6"></path></svg></span>
+                                    </a>
+                                </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="yk-tl-month" style="--tl: #F5D76E; --tl-ink: #8A6A12; --tl-bg: #FDF6DA;">
+                            <span class="yk-tl-month__label">Junio 2027</span>
+                            <div class="yk-tl-rail">
+                                <ul class="yk-tl-events">
+                                <li>
+                                    <a class="yk-tl-card" href="services/yoga-presencial.html">
+                                        <span class="yk-tl-chip yk-tl-chip--presencial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-5.4-7-11.2a7 7 0 0 1 14 0c0 5.8-7 11.2-7 11.2z"></path><circle cx="12" cy="10.2" r="2.6"></circle></svg></span>
+                                        <span class="yk-tl-main">
+                                            <span class="yk-tl-title">Monterrey <span class="yk-tl-country"><span class="yk-tl-flag"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="8" height="16" fill="#006847"></rect><rect x="8" width="8" height="16" fill="#fff"></rect><rect x="16" width="8" height="16" fill="#CE1126"></rect><circle cx="12" cy="7.9" r="1.8" fill="#8C6239"></circle><path d="M10.3 9.7q1.7 1.3 3.4 0" stroke="#006847" stroke-width="0.7" fill="none"></path></svg></span>México</span></span>
+                                            <span class="yk-tl-meta"><span class="yk-tl-mod yk-tl-mod--presencial">Presencial</span><span class="yk-tl-sep" aria-hidden="true">·</span>5 y 6 jun 2027</span>
+                                        </span>
+                                        <span class="yk-tl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h14"></path><path d="M12.8 6l6 6-6 6"></path></svg></span>
+                                    </a>
+                                </li>
+                                </ul>
+                            </div>
+                        </li>
+                        <li class="yk-tl-month" style="--tl: #81C9A3; --tl-ink: #2F7A57; --tl-bg: #E6F5EE;">
+                            <span class="yk-tl-month__label">Por confirmar</span>
+                            <div class="yk-tl-rail">
+                                <ul class="yk-tl-events">
+                                <li>
+                                    <a class="yk-tl-card" href="services/yoga-presencial.html">
+                                        <span class="yk-tl-chip yk-tl-chip--presencial"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-5.4-7-11.2a7 7 0 0 1 14 0c0 5.8-7 11.2-7 11.2z"></path><circle cx="12" cy="10.2" r="2.6"></circle></svg></span>
+                                        <span class="yk-tl-main">
+                                            <span class="yk-tl-title">Santiago <span class="yk-tl-country"><span class="yk-tl-flag"><svg viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#fff"></rect><rect y="8" width="24" height="8" fill="#D52B1E"></rect><rect width="9.6" height="8" fill="#0039A6"></rect><path d="M4.80 2.25L5.21 3.43L6.46 3.46L5.47 4.22L5.83 5.42L4.80 4.70L3.77 5.42L4.13 4.22L3.14 3.46L4.39 3.43Z" fill="#fff"></path></svg></span>Chile</span></span>
+                                            <span class="yk-tl-meta"><span class="yk-tl-mod yk-tl-mod--presencial">Presencial</span><span class="yk-tl-sep" aria-hidden="true">·</span>Fechas por confirmar</span>
+                                        </span>
+                                        <span class="yk-tl-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h14"></path><path d="M12.8 6l6 6-6 6"></path></svg></span>
+                                    </a>
+                                </li>
+                                </ul>
+                            </div>
+                        </li>
+                            </ol>
                         </div>
-                        <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
+                    </div>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;">
                             <a href="#modalidades" class="btn btn--lg">Explorar Formaciones</a>
                         </div>
                     </div>
